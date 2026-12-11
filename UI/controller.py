@@ -23,10 +23,12 @@ class Controller:
             return
 
         self._model.build_weighted_graph(anno)
+
         self._view.lista_visualizzazione_1.controls.clear()
         self._view.lista_visualizzazione_1.controls.append(
             ft.Text(f"Grafo calcolato: {self._model.G.number_of_nodes()} nodi, {self._model.G.number_of_edges()} archi")
         )
+
         min_p, max_p = self._model.get_edges_weight_min_max()
         if min_p is None:
             self._view.lista_visualizzazione_1.controls.append(ft.Text("Nessuna rotta fino all'anno indicato."))
