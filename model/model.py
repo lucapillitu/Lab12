@@ -3,7 +3,7 @@ import networkx as nx
 class Model:
     def __init__(self):
         """Definire le strutture dati utili"""
-        # TODO
+        peso = {"autostrada":1,"statale":1.5,"sterrata":2} #peso arco -> distanza*peso_fattore_strada
 
     def build_weighted_graph(self, year: int):
         """

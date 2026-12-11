@@ -59,5 +59,6 @@ class Controller:
         self._view.page.update()
 
     """Implementare la parte di ricerca del cammino minimo"""
-    # TODO
+    def shortest_path(self):
+        pass
 

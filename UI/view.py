@@ -24,6 +24,12 @@ class View:
     def update(self):
         self.page.update()
 
+    def cambia_tema(self, e):
+        """ Cambia tema scuro/chiaro """
+        self.page.theme_mode = ft.ThemeMode.DARK if self.toggle_cambia_tema.value else ft.ThemeMode.LIGHT
+        self.toggle_cambia_tema.label = "Tema scuro" if self.toggle_cambia_tema.value else "Tema chiaro"
+        self.page.update()
+
     def load_interface(self):
         """ Crea e aggiunge gli elementi di UI alla pagina e la aggiorna. """
         # Intestazione
@@ -34,6 +40,7 @@ class View:
         pulsante_crea_grafo = ft.Button("Crea Grafo",
                                      on_click=self.controller.handle_grafo if self.controller else None,
                                      width=200)
+        #crea grafo per anni
         row1 = ft.Row([self.txt_anno, pulsante_crea_grafo], alignment=ft.MainAxisAlignment.CENTER)
         self.lista_visualizzazione_1 = ft.ListView(expand=1, spacing=10, padding=20, auto_scroll=False)
 
@@ -41,11 +48,18 @@ class View:
         self.txt_soglia = ft.TextField(label="Soglia Peso", width=200)
         self.pulsante_conta_archi = ft.Button("Conta Archi", width=200,
                                               on_click=self.controller.handle_conta_archi if self.controller else None)
+        #crea archi  per peso
         row2 = ft.Row([self.txt_soglia, self.pulsante_conta_archi], alignment=ft.MainAxisAlignment.CENTER)
         self.lista_visualizzazione_2 = ft.ListView(expand=1, spacing=10, padding=20, auto_scroll=False)
 
-        # Riga 3: Implementare la parte di ricerca del cammino minimo
-        # TODO
+        self.txt_cammini = ft.Text(value="Cammini minimi tra nodi con il peso minimo selezionato in 'Soglia Peso'")
+        row2_5 = ft.Row([self.txt_cammini],alignment=ft.MainAxisAlignment.CENTER)
+        #calcolando il cammino minimo tra due nodi
+        self.short_path_btn = ft.Button("Cammino minimo", width=200,on_click=self.controller.shortest_path,
+                                        disabled=True)
+        row3 = ft.Row([self.short_path_btn], alignment=ft.MainAxisAlignment.CENTER)
+        self.lista_visualizzazione_3 = ft.ListView(expand=1, spacing=10, padding=20, auto_scroll=False)
+
 
         # --- Toggle Tema ---
         self.toggle_cambia_tema = ft.Switch(label="Tema scuro", value=True, on_change=self.cambia_tema)
@@ -65,16 +79,13 @@ class View:
             row2,
             self.lista_visualizzazione_2,
             ft.Divider(),
-
+            row2_5,
             # Implementare la parte di ricerca del cammino minimo
-            # TODO
+            row3,
+            self.lista_visualizzazione_3
         )
 
         self.page.scroll = "adaptive"
         self.page.update()
 
-    def cambia_tema(self, e):
-        """ Cambia tema scuro/chiaro """
-        self.page.theme_mode = ft.ThemeMode.DARK if self.toggle_cambia_tema.value else ft.ThemeMode.LIGHT
-        self.toggle_cambia_tema.label = "Tema scuro" if self.toggle_cambia_tema.value else "Tema chiaro"
-        self.page.update()
+
