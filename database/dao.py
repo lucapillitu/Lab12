@@ -1,5 +1,7 @@
 
 from database.DB_connect import DBConnect
+from model.magazzino import Magazzino
+
 
 class DAO:
     """
@@ -13,7 +15,6 @@ class DAO:
     @staticmethod
     def get_rotte(anno):
         cnx = DBConnect.get_connection()
-
         tratte = []
 
         if cnx is None:
@@ -30,7 +31,7 @@ class DAO:
                 tratte.append([row["m1"], row["m2"], float(row["distanza"]), row["tipo_strada"]])
 
         except Exception as e:
-            print(f"Errore durante l'esecuzione della query : {e}")
+            print(f"Errore durante l'esecuzione della query 'rotte': {e}")
             tratte = None
 
         finally:
@@ -41,4 +42,29 @@ class DAO:
     #prende i nodi -> prende i magazzini per creare i nodi del grafo
     @staticmethod
     def get_nodi():
-        pass
+
+        cnx = DBConnect.get_connection()
+        nodi = {} #dizionario di oggetti magazzino
+
+        if cnx is None:
+            print("Errore di connessione al db")
+            return None
+
+        cursor = cnx.cursor(dictionary=True)
+        query = "SELECT id, nome, citta,superficie,capienza, attivo FROM magazzino m "
+
+        try :
+            cursor.execute(query)
+
+            for row in cursor:
+                nodi[int(row["id"])] = Magazzino(int(row["id"]),
+                                                 row["nome"],row["citta"],float(row["superficie"]),
+                                                 int(row["capienza"]),bool(row["attivo"]))
+
+        except Exception as e:
+            print(f"Errore durante l'esecuzione della query 'nodi' : {e}")
+            return None
+        finally:
+            cursor.close()
+            cnx.close()
+        return nodi
