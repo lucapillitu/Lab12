@@ -39,6 +39,8 @@ class DAO:
             cnx.close()
         return tratte
 
+
+
     #prende i nodi -> prende i magazzini per creare i nodi del grafo
     @staticmethod
     def get_nodi():
