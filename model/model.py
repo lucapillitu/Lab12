@@ -70,10 +70,6 @@ class Model:
 
 
 
-
-
-
-
 #metodi di ricerca di cammino minimo che saranno usati dentro controller.shortest_path
     """Implementare la parte di ricerca del cammino minimo"""
     # TODO

@@ -66,5 +66,28 @@ class Controller:
 
     """Implementare la parte di ricerca del cammino minimo"""
     def shortest_path(self):
-        pass
+        if getattr(self._model, "G", None) is not None:
+            self._view.short_path_btn.disabled = False
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

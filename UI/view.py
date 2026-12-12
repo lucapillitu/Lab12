@@ -35,7 +35,7 @@ class View:
         # Intestazione
         self.txt_titolo = ft.Text(value="Gestione Rete Logistica", size=38, weight=ft.FontWeight.BOLD)
 
-        # Riga 1
+# Riga 1
         self.txt_anno = ft.TextField(label="Anno (1950-2024)", width=200)
         pulsante_crea_grafo = ft.Button("Crea Grafo",
                                      on_click=self.controller.handle_grafo if self.controller else None,
@@ -44,7 +44,7 @@ class View:
         row1 = ft.Row([self.txt_anno, pulsante_crea_grafo], alignment=ft.MainAxisAlignment.CENTER)
         self.lista_visualizzazione_1 = ft.ListView(expand=1, spacing=10, padding=20, auto_scroll=False)
 
-        # Riga 2
+ # Riga 2
         self.txt_soglia = ft.TextField(label="Soglia Peso", width=200)
         self.pulsante_conta_archi = ft.Button("Conta Archi", width=200,
                                               on_click=self.controller.handle_conta_archi if self.controller else None)
@@ -52,6 +52,7 @@ class View:
         row2 = ft.Row([self.txt_soglia, self.pulsante_conta_archi], alignment=ft.MainAxisAlignment.CENTER)
         self.lista_visualizzazione_2 = ft.ListView(expand=1, spacing=10, padding=20, auto_scroll=False)
 
+#riga 3
         self.txt_cammini = ft.Text(value="Cammini minimi tra nodi con il peso minimo selezionato in 'Soglia Peso'")
         row2_5 = ft.Row([self.txt_cammini],alignment=ft.MainAxisAlignment.CENTER)
         #calcolando il cammino minimo tra due nodi
@@ -61,10 +62,10 @@ class View:
         self.lista_visualizzazione_3 = ft.ListView(expand=1, spacing=10, padding=20, auto_scroll=False)
 
 
-        # --- Toggle Tema ---
+# --- Toggle Tema ---
         self.toggle_cambia_tema = ft.Switch(label="Tema scuro", value=True, on_change=self.cambia_tema)
 
-        # --- Layout della pagina ---
+# --- Layout della pagina ---
         self.page.add(
             self.toggle_cambia_tema,
 
