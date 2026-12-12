@@ -1,6 +1,4 @@
 import networkx as nx
-
-from database import dao
 from database.dao import DAO
 
 class Model:
@@ -11,9 +9,9 @@ class Model:
         self.magazzini = None
 
 
-def popola_magazzini(self):
-    if self.magazzini is None :
-        self.magazzini = DAO.get_nodi()
+    def popola_magazzini(self):
+        if self.magazzini is None :
+            self.magazzini = DAO.get_nodi()
 
 
 #primo metodo chiamato nel controller -> niente return crea il grafo nel model
@@ -28,8 +26,8 @@ def popola_magazzini(self):
         tratte = DAO.get_rotte(year)
 
         for t in tratte:
-            self.G.add_edge(self.magazzini[t["m1"]], self.magazzini[t["m2"]],
-                            weight=t["distanza"]*self.peso[t["fattore_strada"]])
+            self.G.add_edge(self.magazzini[t[0]], self.magazzini[t[1]],
+                            weight=t[2]*self.peso[t[3]])
 
 
 
@@ -42,7 +40,10 @@ def popola_magazzini(self):
         :return: il peso minimo degli archi nel grafo
         :return: il peso massimo degli archi nel grafo
         """
-        # TODO
+        pesi = [attr["weight"] for m1,m2,attr in self.G.edges(data=True)]
+        if not pesi:
+            return None,None
+        return min(pesi), max(pesi)
 
 
 
@@ -56,7 +57,17 @@ def popola_magazzini(self):
         :return minori: archi con peso < soglia
         :return maggiori: archi con peso > soglia
         """
-        # TODO
+        minori = 0
+        maggiori = 0
+        for m1,m2,attr in self.G.edges(data=True):
+            if attr['weight'] < soglia:
+                minori += 1
+            elif attr['weight'] > soglia:
+                maggiori += 1
+
+        return minori, maggiori
+
+
 
 
 
