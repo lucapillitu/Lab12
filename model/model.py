@@ -117,9 +117,28 @@ class Model:
 
 #metodi ricorsivi
     def shortest_path2(self):
-        pass
+        self.sottografo()
+        self.best_path = []
+        self.best_length = None
+
+        for nodo in self.sottoG:
+            self.ricorsione([nodo],0)
+
+
+        return self.best_path
 
 
 
-    def ricorsione(self):
-        pass
+    def ricorsione(self, parziale,peso_parziale):
+        if len(parziale) >= 3:
+            if self.best_path is None or peso_parziale < self.best_path:
+                self.best_path = peso_parziale
+                self.best_length = list(parziale)
+
+        corrente = parziale[-1]
+        for vicino in self.sottoG.neighbors(corrente):
+            if vicino not in parziale:
+                arco_peso = self.sottoG[corrente][vicino]['weight']
+                parziale.append(vicino)
+                self.ricorsione(parziale,peso_parziale)
+                parziale.pop()
