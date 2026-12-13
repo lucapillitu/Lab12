@@ -131,7 +131,7 @@ class Model:
 
     def ricorsione(self, parziale,peso_parziale):
         if len(parziale) >= 3:
-            if self.best_path is None or peso_parziale < self.best_length:
+            if self.best_length is None or peso_parziale < self.best_length:
                 self.best_length = peso_parziale
                 self.best_path = list(parziale)
 
