@@ -131,14 +131,14 @@ class Model:
 
     def ricorsione(self, parziale,peso_parziale):
         if len(parziale) >= 3:
-            if self.best_path is None or peso_parziale < self.best_path:
-                self.best_path = peso_parziale
-                self.best_length = list(parziale)
+            if self.best_path is None or peso_parziale < self.best_length:
+                self.best_length = peso_parziale
+                self.best_path = list(parziale)
 
         corrente = parziale[-1]
         for vicino in self.sottoG.neighbors(corrente):
             if vicino not in parziale:
                 arco_peso = self.sottoG[corrente][vicino]['weight']
                 parziale.append(vicino)
-                self.ricorsione(parziale,peso_parziale)
+                self.ricorsione(parziale,peso_parziale + arco_peso)
                 parziale.pop()
