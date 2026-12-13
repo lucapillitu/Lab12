@@ -75,7 +75,7 @@ class Controller:
 
 
 
-    def shortest_path(self):
+    def shortest_path(self,e):
 
         #lista in cui inserirò i migliori cammini, sopra la soglia minima da rispettare
 
@@ -83,9 +83,16 @@ class Controller:
         #path = self._model.shortest_path2()
         self._view.lista_visualizzazione_3.controls.clear()
 
-        for p in path:
-            self._view.lista_visualizzazione_3.controls.append(
-            ft.Text(p))
+        if not path:
+            self._view.lista_visualizzazione_3.controls.append(ft.Text("Nessun cammino valido."))
+        else:
+            for i in range(len(path) - 1):
+                m1 = path[i]
+                m2 = path[i + 1]
+                peso = self._model.sottoG[m1][m2]['weight']
+                self._view.lista_visualizzazione_3.controls.append(
+                    ft.Text(f"{m1} --> {m2} [peso: {peso:.2f}]")
+                )
         self._view.page.update()
 
 
