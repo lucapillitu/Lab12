@@ -11,6 +11,9 @@ class Controller:
 
 
 
+    def active_btn(self):
+        if getattr(self._model, "G", None) is not None:
+            self._view.short_path_btn.disabled = False
 
     def handle_grafo(self, e):
         """Callback per il pulsante 'Crea Grafo'."""
@@ -62,12 +65,32 @@ class Controller:
         minori, maggiori = self._model.count_edges_by_threshold(soglia)
         self._view.lista_visualizzazione_2.controls.clear()
         self._view.lista_visualizzazione_2.controls.append(ft.Text(f"Archi < {soglia}: {minori}, Archi > {soglia}: {maggiori}"))
+        self.active_btn()
         self._view.page.update()
 
+
+
+
     """Implementare la parte di ricerca del cammino minimo"""
+
+
+
     def shortest_path(self):
-        if getattr(self._model, "G", None) is not None:
-            self._view.short_path_btn.disabled = False
+
+        #lista in cui inserirò i migliori cammini, sopra la soglia minima da rispettare
+
+        path = self._model.shortest_path1()
+        #path = self._model.shortest_path2()
+        self._view.lista_visualizzazione_3.controls.clear()
+
+        for p in path:
+            self._view.lista_visualizzazione_3.controls.append(
+            ft.Text(p))
+        self._view.page.update()
+
+
+
+
 
 
 

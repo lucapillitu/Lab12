@@ -5,8 +5,12 @@ class Model:
     def __init__(self):
         """Definire le strutture dati utili"""
         self.G = nx.Graph()
+        self.sottoG = nx.Graph()
+
         self.peso = {"autostrada":1,"statale":1.5,"sterrata":2} #peso arco -> distanza*peso_fattore_strada
         self.magazzini = None
+        self.soglia = None
+        self.path_sopra_soglia = []
 
 
     def popola_magazzini(self):
@@ -57,13 +61,16 @@ class Model:
         :return minori: archi con peso < soglia
         :return maggiori: archi con peso > soglia
         """
+        self.soglia = soglia
         minori = 0
         maggiori = 0
         for m1,m2,attr in self.G.edges(data=True):
-            if attr['weight'] < soglia:
+            if attr['weight'] < self.soglia:
                 minori += 1
-            elif attr['weight'] > soglia:
+            elif attr['weight'] > self.soglia:
                 maggiori += 1
+                self.path_sopra_soglia.append([m1,m2,attr])
+
 
         return minori, maggiori
 
@@ -72,4 +79,47 @@ class Model:
 
 #metodi di ricerca di cammino minimo che saranno usati dentro controller.shortest_path
     """Implementare la parte di ricerca del cammino minimo"""
-    # TODO
+
+    def sottografo(self):
+        self.sottoG.clear()
+        for m1, m2, attr in self.G.edges(data=True):
+            if attr['weight'] > self.soglia:
+                self.sottoG.add_edge(m1, m2, weight=attr['weight'])
+
+#metodi nx
+    def shortest_path1(self):
+        self.sottografo()
+        best_path = []
+        best_lenght = None
+
+
+        lunghezze = dict(nx.all_pairs_dijkstra_path_length(self.sottoG))
+        cammini = dict(nx.all_pairs_dijkstra_path(self.sottoG))
+
+        for c in cammini: #c-> magazzino di partenza
+            for p in cammini[c]: #magazzino di arrivo
+                path = cammini[c][p]
+                if len(path) < 3:
+                    continue
+                lenght = lunghezze[c][p]
+                if best_lenght is None or lenght < best_lenght:
+                    best_lenght = lenght
+                    best_path = path
+
+        return best_path
+
+
+
+
+
+
+
+
+#metodi ricorsivi
+    def shortest_path2(self):
+        pass
+
+
+
+    def ricorsione(self):
+        pass
